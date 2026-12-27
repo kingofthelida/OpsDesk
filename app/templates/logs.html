@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% set page_name = "Журнал событий" %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">МОНИТОРИНГ ДЕЙСТВИЙ</div><h1>Журнал событий</h1><p>История действий приложения, используемая модулем отчётности.</p></div></div>
+<div class="panel"><div class="panel-head"><div><h2>История событий</h2><p>Последние 100 записей</p></div><span class="status done">Логирование активно</span></div>
+{% if events %}<div class="table-wrap"><table><thead><tr><th>Событие</th><th>Код действия</th><th>Объект</th><th>Дата и время</th></tr></thead><tbody>{% for event in events %}<tr><td><b>{{ event.message }}</b></td><td><code>{{ event.action }}</code></td><td>{{ event.entity_type }}{% if event.entity_id %} #{{ event.entity_id }}{% endif %}</td><td>{{ event.created_at.strftime('%d.%m.%Y %H:%M') }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">Журнал пуст. Создайте задачу или отметьте её выполненной.</div>{% endif %}</div>
+{% endblock %}

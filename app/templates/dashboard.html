@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% set page_name = "Обзор" %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div><h1>Обзор системы</h1><p>Сводка задач, событий и активности за неделю.</p></div><a class="primary-btn" href="/tasks">Перейти к задачам <span>↗</span></a></div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-top"><span>Всего задач</span><span class="stat-icon purple">▦</span></div><strong>{{ report.total_tasks }}</strong><small>Все зарегистрированные задачи</small></div>
+  <div class="stat-card"><div class="stat-top"><span>В работе</span><span class="stat-icon blue">◷</span></div><strong>{{ report.active_tasks }}</strong><small>Ожидают выполнения</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Выполнено</span><span class="stat-icon green">✓</span></div><strong>{{ report.completed_tasks }}</strong><small>Доля выполнения: {{ report.completion_rate }}%</small></div>
+  <div class="stat-card"><div class="stat-top"><span>События за 7 дней</span><span class="stat-icon orange">⌁</span></div><strong>{{ report.events_last_7_days }}</strong><small>Всего событий: {{ report.total_events }}</small></div>
+</div>
+<div class="two-col">
+  <div class="panel"><div class="panel-head"><div><h2>Последние задачи</h2><p>Недавно добавленные элементы</p></div><a href="/tasks">Все задачи →</a></div>
+    {% if tasks %}<div class="table-wrap"><table><thead><tr><th>Задача</th><th>Приоритет</th><th>Статус</th></tr></thead><tbody>{% for task in tasks %}<tr><td><b>{{ task.title }}</b><small class="subline">#{{ task.id }}</small></td><td><span class="priority {{ 'high' if task.priority == 'Высокий' else 'normal' }}">{{ task.priority }}</span></td><td><span class="status {{ 'done' if task.status == 'Выполнена' else 'pending' }}">{{ task.status }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">Пока нет задач. Создайте первую на странице «Задачи».</div>{% endif %}
+  </div>
+  <div class="panel"><div class="panel-head"><div><h2>Лента событий</h2><p>Записи модуля логирования</p></div><a href="/logs">Весь журнал →</a></div>
+    {% if events %}<div class="event-list">{% for event in events %}<div class="event"><span class="event-dot"></span><div><b>{{ event.message }}</b><small>{{ event.action }} · {{ event.created_at.strftime('%d.%m.%Y %H:%M') }}</small></div></div>{% endfor %}</div>{% else %}<div class="empty">События появятся после действий в системе.</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% set page_name = "Отчётность" %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">АНАЛИТИКА И КОНТРОЛЬ</div><h1>Отчётность</h1><p>Показатели сформированы на основе данных задач и журнала событий.</p></div></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top"><span>Всего задач</span><span class="stat-icon purple">▦</span></div><strong>{{ report.total_tasks }}</strong><small>За всё время</small></div>
+<div class="stat-card"><div class="stat-top"><span>Выполнено</span><span class="stat-icon green">✓</span></div><strong>{{ report.completed_tasks }}</strong><small>Успешно закрытые задачи</small></div>
+<div class="stat-card"><div class="stat-top"><span>Высокий приоритет</span><span class="stat-icon orange">!</span></div><strong>{{ report.high_priority_tasks }}</strong><small>Требуют внимания</small></div>
+<div class="stat-card"><div class="stat-top"><span>Всего событий</span><span class="stat-icon blue">⌁</span></div><strong>{{ report.total_events }}</strong><small>{{ report.events_last_7_days }} за последние 7 дней</small></div>
+</div>
+<div class="panel report-panel"><div class="panel-head"><div><h2>Эффективность выполнения</h2><p>Соотношение завершённых задач к общему количеству</p></div><strong class="rate">{{ report.completion_rate }}%</strong></div><div class="progress"><span style="width: {{ report.completion_rate }}%"></span></div><div class="progress-labels"><span>Выполнено: {{ report.completed_tasks }}</span><span>Осталось: {{ report.active_tasks }}</span></div></div>
+<div class="panel"><div class="panel-head"><div><h2>Детализация событий</h2><p>Последние 30 записей, использованных для анализа активности</p></div></div>{% if events %}<div class="table-wrap"><table><thead><tr><th>Событие</th><th>Тип</th><th>Дата и время</th></tr></thead><tbody>{% for event in events %}<tr><td>{{ event.message }}</td><td><span class="priority normal">{{ event.action }}</span></td><td>{{ event.created_at.strftime('%d.%m.%Y %H:%M') }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">Пока недостаточно данных для отчёта. Создайте несколько задач.</div>{% endif %}</div>
+{% endblock %}
